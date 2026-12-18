@@ -1,0 +1,13 @@
+search_api_warpsearch.schema:
+  path: '/admin/config/search/search-api/server/{search_api_server}/warpsearch-schema'
+  defaults:
+    _form: '\Drupal\search_api_warpsearch\Form\SchemaForm'
+    _title: 'WarpSearch schema'
+  options:
+    parameters:
+      search_api_server:
+        type: entity:search_api_server
+        with_config_overrides: TRUE
+  requirements:
+    _permission: 'administer search_api'
+    _custom_access: '\Drupal\search_api_warpsearch\Form\SchemaForm::access'

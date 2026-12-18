@@ -1,0 +1,5 @@
+search_api_warpsearch.schema:
+  title: 'WarpSearch schema'
+  route_name: search_api_warpsearch.schema
+  base_route: entity.search_api_server.canonical
+  weight: 20

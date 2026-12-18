@@ -1,0 +1,17 @@
+# Run from a Drupal site that has this module and mglaman/phpstan-drupal:
+#   vendor/bin/phpstan analyse -c web/modules/contrib/search_api_warpsearch/phpstan.neon
+parameters:
+  level: 6
+  paths:
+    - .
+  excludePaths:
+    - vendor (?)
+  treatPhpDocTypesAsCertain: false
+  ignoreErrors:
+    - identifier: missingType.iterableValue
+    # Search API's backend interface methods declare no return types.
+    - identifier: missingType.return
+    # Drupal's container-injection pattern.
+    - identifier: new.static
+    # The Key module is optional.
+    - message: '#Drupal\\key\\KeyRepositoryInterface#'

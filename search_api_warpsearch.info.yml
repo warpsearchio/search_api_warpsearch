@@ -1,0 +1,9 @@
+name: 'Search API WarpSearch'
+type: module
+description: 'Provides a WarpSearch backend for the Search API module.'
+package: Search
+core_version_requirement: ^10.3 || ^11
+php: 8.1
+dependencies:
+  - search_api:search_api (>=8.x-1.36)
+configure: search_api.overview

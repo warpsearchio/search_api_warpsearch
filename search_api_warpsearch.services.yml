@@ -1,0 +1,9 @@
+services:
+  # The HTTP client used for WarpSearch calls; tests replace it with a mock.
+  search_api_warpsearch.http_client:
+    class: GuzzleHttp\ClientInterface
+    factory: ['@http_client_factory', 'fromOptions']
+    arguments: [{ allow_redirects: false, http_errors: false }]
+  logger.channel.search_api_warpsearch:
+    parent: logger.channel_base
+    arguments: ['search_api_warpsearch']

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Drupal ${{ matrix.drupal }} / PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - drupal: '^11'
+            php: '8.3'
+          - drupal: '~10.3.0'
+            php: '8.2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, pdo_sqlite
+          coverage: none
+
+      - name: Build a Drupal site with the module
+        run: |
+          composer create-project --no-interaction --no-install "drupal/recommended-project:${{ matrix.drupal }}" site
+          cd site
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer config repositories.module '{"type": "path", "url": "../module", "options": {"symlink": false}}'
+          composer require --no-interaction -W "drupal/search_api_warpsearch:*@dev" drupal/facets
+          composer require --no-interaction -W --dev "drupal/core-dev:${{ matrix.drupal }}"
+
+      - name: Coding standards
+        working-directory: site
+        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,yml web/modules/contrib/search_api_warpsearch
+
+      - name: PHPStan
+        if: matrix.drupal == '^11'
+        working-directory: site
+        run: php -d memory_limit=2G vendor/bin/phpstan analyse --no-progress -c web/modules/contrib/search_api_warpsearch/phpstan.neon
+
+      - name: PHPUnit
+        working-directory: site
+        env:
+          SIMPLETEST_DB: 'sqlite://localhost/:memory:'
+          SIMPLETEST_BASE_URL: 'http://localhost'
+        run: vendor/bin/phpunit -c web/core web/modules/contrib/search_api_warpsearch/tests

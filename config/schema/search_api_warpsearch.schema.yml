@@ -1,0 +1,43 @@
+plugin.plugin_configuration.search_api_backend.warpsearch:
+  type: mapping
+  label: 'WarpSearch backend settings'
+  mapping:
+    endpoint:
+      type: uri
+      label: 'API URL'
+    collection:
+      type: string
+      label: 'Collection'
+    api_key:
+      type: string
+      label: 'API key'
+    key_id:
+      type: string
+      label: 'Key module key'
+    prefix:
+      type: string
+      label: 'Field and index prefix'
+    analyzer:
+      type: string
+      label: 'Text analyzer'
+    timeout:
+      type: integer
+      label: 'Request timeout (seconds)'
+    batch_size:
+      type: integer
+      label: 'Documents per write request'
+    max_hits:
+      type: integer
+      label: 'Hits per search'
+    max_facets:
+      type: integer
+      label: 'Facets per search'
+    max_facet_values:
+      type: integer
+      label: 'Values per facet'
+    highlight:
+      type: boolean
+      label: 'Highlighted excerpts'
+    fragment_words:
+      type: integer
+      label: 'Excerpt length in words'

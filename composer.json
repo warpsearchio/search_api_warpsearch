@@ -1,0 +1,21 @@
+{
+    "name": "drupal/search_api_warpsearch",
+    "description": "WarpSearch backend for the Drupal Search API: index content into a WarpSearch collection and search it, with facets and highlighting.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/warpsearchio/search_api_warpsearch",
+    "support": {
+        "issues": "https://github.com/warpsearchio/search_api_warpsearch/issues",
+        "source": "https://github.com/warpsearchio/search_api_warpsearch"
+    },
+    "keywords": ["Drupal", "search", "Search API", "WarpSearch", "full-text search"],
+    "require": {
+        "php": ">=8.1",
+        "drupal/search_api": "^1.36",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "suggest": {
+        "drupal/facets": "Facets for search pages (supported, including OR facets).",
+        "drupal/key": "Keep the WarpSearch API key out of exported configuration."
+    }
+}
