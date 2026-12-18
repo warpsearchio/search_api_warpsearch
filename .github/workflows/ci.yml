@@ -40,7 +40,10 @@ jobs:
           composer require --no-interaction -W "drupal/search_api_warpsearch:*@dev" drupal/facets
           composer require --no-interaction -W --dev "drupal/core-dev:${{ matrix.drupal }}" drush/drush
 
+      # Coding standards and static analysis follow the current coder and
+      # PHPStan rules, installed with Drupal 11.
       - name: Coding standards
+        if: matrix.drupal == '^11'
         working-directory: site
         run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,yml web/modules/contrib/search_api_warpsearch
 
